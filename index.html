@@ -10,6 +10,7 @@
   <link rel="preload" href="./fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
+  <script src="./hero-waves.js" defer></script>
   <script src="./script.js" defer></script>
 </head>
 <body id="top">
@@ -50,6 +51,30 @@
 
   <main>
     <section class="hero" aria-labelledby="title">
+      <svg class="hero-waves" aria-hidden="true" fill="none" stroke-linecap="round">
+        <defs>
+          <linearGradient id="wave-in">
+            <stop stop-color="#478df2"/>
+            <stop offset=".48" stop-color="#78afff"/>
+            <stop offset="1" stop-color="#5999f4"/>
+          </linearGradient>
+          <linearGradient id="wave-up" x1="0" x2="0" y1="1" y2="0">
+            <stop stop-color="#4086f1"/>
+            <stop offset=".65" stop-color="#669ff8"/>
+            <stop offset="1" stop-color="#88b8ff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="wave-down" href="#wave-up" y1="0" y2="1"/>
+          <linearGradient id="wave-out" href="#wave-up" x1="1" x2="0" y1="0" y2="0"/>
+        </defs>
+        <g class="wave-in" stroke="url(#wave-in)"></g>
+        <g class="wave-side" stroke="url(#wave-up)"></g>
+        <g class="wave-upper-right" stroke="url(#wave-up)"></g>
+        <g class="wave-top" stroke="url(#wave-up)"></g>
+        <g class="wave-bottom" stroke="url(#wave-down)"></g>
+        <g class="wave-lower-left" stroke="url(#wave-out)"></g>
+        <g class="wave-left" stroke="url(#wave-out)"></g>
+        <g class="wave-spray" stroke="#438bf4"></g>
+      </svg>
       <div class="hero-inner container">
         <div class="hero-art">
           <div class="app-icon">

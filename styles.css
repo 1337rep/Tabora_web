@@ -128,7 +128,6 @@ nav {
 .hero {
   position: relative;
   isolation: isolate;
-  background: url("./img/waves.svg") center / 100% 100% no-repeat;
 }
 
 .hero::before {
@@ -140,6 +139,24 @@ nav {
               radial-gradient(ellipse 29% 42% at 98% 63%, #e1eeff91, transparent);
   pointer-events: none;
 }
+
+.hero-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --line-width: 1.08px;
+  --curve: cubic-bezier(.1, .72, .23, 1);
+}
+.hero-waves path {
+  stroke-width: calc(var(--line-width) * var(--weight));
+  opacity: var(--rest);
+}
+.wave-in { --curve: cubic-bezier(.36, .04, .62, .44); }
+.wave-spray path { opacity: 0; stroke-width: calc(2.4 * var(--line-width) * var(--weight)); }
 
 .hero-inner {
   display: grid;
@@ -162,7 +179,6 @@ nav {
   background: #dfe0e2;
   box-shadow: 0 2px 2px #45598424, 0 7px 10px -3px #29456c30,
               0 28px 48px -16px #2c497148, 0 42px 95px -30px #4e8feb47;
-  transition: transform .65s var(--ease);
 }
 
 .app-icon img { border-radius: inherit; }
@@ -400,7 +416,6 @@ html:has(.viewer[open]) { overflow: hidden; }
   .nav-link:hover::after { transform: scaleX(1); }
   .github-link:hover { border-color: #b7ccef; background: white; }
   .github-link:hover .stroke-icon, .footer a:hover .stroke-icon { transform: translate(2px,-2px); }
-  .app-icon:hover { transform: translateY(-5px) rotate(-3deg); }
   .button:hover {
     transform: translateY(-3px);
     box-shadow: 0 4px 8px #1f54b529, 0 12px 26px -5px #3471ef70;
@@ -434,7 +449,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .brand span { display: none; }
   nav { gap: clamp(16px, 4vw, 28px); font-size: .94rem; }
   .github-link { padding: 8px 11px; }
-  .hero { background-position: center 6px; background-size: 115% 44%; }
+  .hero-waves { --line-width: .85px; }
   .hero::before { background: radial-gradient(ellipse 66% 38% at 50% 33%, #c8dfffaa, transparent); }
   .hero-inner {
     display: flex;
@@ -496,7 +511,15 @@ html:has(.viewer[open]) { overflow: hidden; }
 /* Motion is optional. Before JS loads all content is visible. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .hero-art { animation: rise .95s var(--ease) backwards; }
+  .hero-waves path {
+    stroke-dasharray: 1.01;
+    animation: draw-wave var(--travel) var(--curve) var(--start) backwards,
+               settle-wave .94s ease-out calc(var(--start) + var(--travel) - .09s) backwards;
+  }
+  .wave-spray path {
+    stroke-dasharray: .13 1.1;
+    animation: break-wave var(--travel) cubic-bezier(.17,.55,.3,1) var(--start) backwards;
+  }
   .intro h1 { animation: rise .8s .08s var(--ease) backwards; }
   .intro p { animation: rise .76s .16s var(--ease) backwards; }
   .intro-actions { animation: rise .72s .24s var(--ease) backwards; }
@@ -506,6 +529,20 @@ html:has(.viewer[open]) { overflow: hidden; }
   .viewer[open], .viewer[open]::backdrop, #download-note { animation: appear .24s ease-out; }
 }
 
+@keyframes draw-wave {
+  from { stroke-dashoffset: 1.01; stroke-opacity: 0; }
+  5% { stroke-opacity: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes settle-wave {
+  from { opacity: .85; }
+}
+@keyframes break-wave {
+  from { stroke-dashoffset: .13; opacity: 0; }
+  12% { opacity: .96; }
+  49% { opacity: .65; }
+  to { stroke-dashoffset: -1; stroke-width: .45px; opacity: 0; }
+}
 @keyframes rise {
   from { opacity: 0; transform: translateY(22px); }
 }
@@ -521,7 +558,6 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
-  .app-icon:hover { transform: rotate(-7deg); }
   .button:hover, .button:active, .button:hover svg, .brand:hover img,
   .github-link:hover .stroke-icon, .footer a:hover .stroke-icon { transform: none; }
 }
