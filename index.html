@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f9ff">
+  <meta name="description" content="Tabora объединяет окна разных приложений Windows на одной панели вкладок. Переключайтесь между окнами и перемещайте их вместе. Бесплатно для Windows x64.">
+  <title>Tabora — вкладки для окон Windows</title>
+  <link rel="icon" href="./img/logo.png" type="image/png">
+  <link rel="preload" href="./fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github-icon" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 0 1 8 3.72c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.33c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/>
+    </symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    </symbol>
+    <symbol id="windows-icon" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M0 0h9.25v9.25H0zm10.75 0H20v9.25h-9.25zM0 10.75h9.25V20H0zm10.75 0H20V20h-9.25z"/>
+    </symbol>
+    <symbol id="arrow-icon" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </symbol>
+    <symbol id="zoom-icon" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="7.5"/>
+      <path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/>
+    </symbol>
+  </svg>
+
+  <header class="header container">
+    <a class="brand" href="#top" aria-label="Tabora, в начало страницы">
+      <img src="./img/logo.png" width="40" height="40" alt="">
+      <span>Tabora</span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a class="nav-link" href="#description">Описание</a>
+      <a class="nav-link" href="#download">Скачать</a>
+      <a class="github-link" href="https://github.com/1337rep/Tabora" target="_blank" rel="noopener noreferrer" aria-label="GitHub проекта Tabora, откроется в новой вкладке">
+        <svg width="20" height="20" aria-hidden="true"><use href="#github-icon"/></svg>
+        <span>GitHub</span>
+        <svg class="stroke-icon" width="14" height="14" aria-hidden="true"><use href="#arrow-icon"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-inner container">
+        <div class="hero-art">
+          <div class="app-icon">
+            <img src="./img/logo.png" width="1254" height="1254" fetchpriority="high" alt="">
+          </div>
+        </div>
+        <div class="intro">
+          <h1 id="title">Tabora</h1>
+          <p>Объединяйте окна разных приложений и&nbsp;переключайтесь между ними так&nbsp;же легко, как между вкладками браузера.</p>
+          <div class="intro-actions">
+            <a class="button" href="#download">
+              <svg class="stroke-icon" width="22" height="22" aria-hidden="true"><use href="#download-icon"/></svg>
+              Скачать Tabora
+            </a>
+            <span class="platform">
+              <svg width="17" height="17" aria-hidden="true"><use href="#windows-icon"/></svg>
+              Windows x64
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="features" id="description">
+      <section class="feature container" aria-labelledby="group-title">
+        <a class="preview" href="./img/1.png" aria-label="Увеличить скриншот с окнами LibreOffice">
+          <img src="./img/1.png" width="950" height="670" alt="Документ, рисунок и презентация LibreOffice на общей панели вкладок Tabora">
+          <span class="zoom"><svg class="stroke-icon" width="22" height="22" aria-hidden="true"><use href="#zoom-icon"/></svg></span>
+        </a>
+        <div class="feature-copy">
+          <h2 id="group-title">Одна панель для&nbsp;разных окон</h2>
+          <p>Соберите документ, рисунок и&nbsp;презентацию в&nbsp;одну группу. Перетащите одно окно на&nbsp;заголовок другого. Через полсекунды появится подсказка «Отпустите, чтобы объединить».</p>
+        </div>
+      </section>
+
+      <section class="feature feature-reversed container" aria-labelledby="switch-title">
+        <a class="preview" href="./img/2.png" aria-label="Увеличить скриншот с браузером и документами">
+          <img src="./img/2.png" width="947" height="666" loading="lazy" alt="Вкладка Google Chrome рядом с документом и рисунком LibreOffice на панели Tabora">
+          <span class="zoom"><svg class="stroke-icon" width="22" height="22" aria-hidden="true"><use href="#zoom-icon"/></svg></span>
+        </a>
+        <div class="feature-copy">
+          <h2 id="switch-title">От текста к&nbsp;браузеру в&nbsp;один клик</h2>
+          <p>Нажмите на&nbsp;вкладку, чтобы перейти к&nbsp;нужному окну. Всю группу можно перемещать за&nbsp;свободное место на&nbsp;панели. Если окно нужно отдельно, вытяните его вкладку за&nbsp;край панели.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <h2 id="download-title">Tabora для Windows</h2>
+        <p>Бесплатно · Windows x64</p>
+        <button class="button button-large" type="button" aria-controls="download-note" aria-expanded="false">
+          <svg class="stroke-icon" width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
+          Скачать Tabora
+        </button>
+        <p id="download-note" hidden>Скачивание будет доступно после публикации приложения.</p>
+      </div>
+    </section>
+
+    <section class="faq container" aria-labelledby="faq-title">
+      <h2 id="faq-title">Ответы на вопросы</h2>
+      <details>
+        <summary>На каких версиях Windows работает Tabora?</summary>
+        <div class="answer">
+          <p>Tabora проверена на&nbsp;Windows&nbsp;10 22H2 x64. На&nbsp;Windows&nbsp;11 приложение пока не&nbsp;тестировали. Сборок для 32-разрядной Windows и&nbsp;ARM64 нет.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Как создать первую группу вкладок?</summary>
+        <div class="answer">
+          <p>Запустите Tabora и&nbsp;откройте два окна. Возьмите первое за&nbsp;заголовок, переместите курсор на&nbsp;заголовок второго и&nbsp;задержите на&nbsp;полсекунды. Когда появится подсказка, отпустите кнопку мыши.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Какие окна можно объединять?</summary>
+        <div class="answer">
+          <p>Подойдут обычные окна с&nbsp;заголовком, размер которых можно менять. Например, можно собрать вместе документы, Проводник и&nbsp;браузер. Диалоги, окна фиксированного размера и&nbsp;приложения, запущенные от&nbsp;имени администратора, останутся отдельно.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Как разделить окна, не закрывая их?</summary>
+        <div class="answer">
+          <p>Нажмите правой кнопкой на&nbsp;панель вкладок и&nbsp;выберите «Расформировать группу». Чтобы отделить только одно окно, вытяните его вкладку за&nbsp;пределы панели. При выходе из&nbsp;Tabora все окна тоже останутся открытыми по&nbsp;отдельности.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Как включить тёмную тему?</summary>
+        <div class="answer">
+          <p>Нажмите правой кнопкой на&nbsp;панель вкладок или значок Tabora в&nbsp;области уведомлений. В&nbsp;меню «Тема» выберите «Тёмная». Если выбрать «Системная», оформление будет меняться вместе с&nbsp;темой Windows.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Что произойдёт при выходе из Tabora?</summary>
+        <div class="answer">
+          <p>Все группы разделятся, а&nbsp;окна останутся открытыми. Чтобы выйти, нажмите правой кнопкой на&nbsp;значок Tabora в&nbsp;области уведомлений и&nbsp;выберите «Выход из&nbsp;Tabora».</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <a href="https://github.com/1337rep/Tabora" target="_blank" rel="noopener noreferrer">
+      <svg width="20" height="20" aria-hidden="true"><use href="#github-icon"/></svg>
+      GitHub
+      <svg class="stroke-icon" width="14" height="14" aria-hidden="true"><use href="#arrow-icon"/></svg>
+    </a>
+    <span>© Tabora <time datetime="2026">2026</time></span>
+  </footer>
+
+  <dialog class="viewer" aria-label="Скриншот Tabora">
+    <div class="viewer-tools">
+      <button class="round-link viewer-zoom" type="button" aria-label="Исходный размер" aria-pressed="false">
+        <svg class="stroke-icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7.5"/>
+          <path d="m16 16 5 5M7.5 10.5h6"/><path class="zoom-plus" d="M10.5 7.5v6"/>
+        </svg>
+      </button>
+      <button class="round-link viewer-close" type="button" aria-label="Закрыть скриншот" autofocus>
+        <svg class="stroke-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg>
+      </button>
+    </div>
+    <div class="viewer-frame"><img alt=""></div>
+  </dialog>
+</body>
+</html>
