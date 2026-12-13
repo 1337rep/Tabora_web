@@ -1,15 +1,68 @@
-const downloadButton = document.querySelector('[aria-controls="download-note"]');
-const downloadNote = document.getElementById("download-note");
-downloadButton.addEventListener("click", () => {
-  downloadNote.hidden = !downloadNote.hidden;
-  downloadButton.setAttribute("aria-expanded", String(!downloadNote.hidden));
-});
-
 const year = document.querySelector("footer time");
 year.dateTime = year.textContent = String(new Date().getFullYear());
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const viewer = document.querySelector(".viewer");
+const download = document.getElementById("download");
+const description = document.getElementById("description");
+const firstFeature = description.querySelector(".feature");
+
+// Keep native fragment navigation and leave the first feature fully in view on short screens.
+function alignAnchors() {
+  const height = document.documentElement.clientHeight;
+  const first = firstFeature.getBoundingClientRect();
+  const inset = first.top - description.getBoundingClientRect().top;
+  const space = Math.max(0, (height - first.height) / 2);
+  const offset = (height - download.getBoundingClientRect().height) / 2;
+  download.style.scrollMarginTop = `${offset}px`;
+  description.style.scrollMarginTop = `${Math.min(0, space - inset)}px`;
+}
+
+alignAnchors();
+window.addEventListener("resize", alignAnchors);
+const layoutObserver = new ResizeObserver(alignAnchors);
+layoutObserver.observe(firstFeature);
+layoutObserver.observe(download);
+
+const shine = document.getElementById("button-shine");
+for (const button of document.querySelectorAll(".button")) {
+  button.append(shine.content.cloneNode(true));
+}
+
+function setupDownloadWaves() {
+  const waves = document.querySelector(".download-waves");
+  const svg = waves.querySelector("svg");
+  // Upper and lower crests and troughs, from right to left. The middle dips below the button.
+  const points = [
+    [1700, 94, 1680, 155], [1540, 24, 1490, 89], [1350, 87, 1305, 147],
+    [1180, 39, 1152, 98], [984, 113, 958, 158], [810, 85, 773, 127],
+    [648, 108, 604, 155], [476, 38, 428, 100], [302, 81, 242, 144],
+    [98, 15, 58, 90], [-92, 96, -126, 158]
+  ];
+  for (let i = 0; i <= 12; i++) {
+    const t = i / 12;
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    const curve = points.map(([x, y, endX, endY]) => [x + (endX - x) * t, y + (endY - y) * t]);
+    let [x, y] = curve.shift();
+    let d = `M${x} ${y}`;
+    for (const [nextX, nextY] of curve) {
+      const reach = (x - nextX) * .43;
+      d += ` C${x - reach} ${y} ${nextX + reach} ${nextY} ${nextX} ${nextY}`;
+      x = nextX;
+      y = nextY;
+    }
+    path.setAttribute("d", d);
+    path.setAttribute("pathLength", "1");
+    path.style.setProperty("--lag", i * 15 + "ms");
+    svg.append(path);
+  }
+
+  svg.lastElementChild.addEventListener("animationend", () => {
+    download.classList.replace("revealed", "waves-settled");
+  }, { once: true });
+}
+
+setupDownloadWaves();
 
 // Smooth discrete mouse-wheel steps. Leave touch, fine trackpad movement and zoom native.
 function smoothWheel() {
@@ -61,24 +114,42 @@ function smoothWheel() {
 
 smoothWheel();
 
-if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  // Measure the screenshot before it moves, independently of the caption height.
-  function reveal(preview) {
-    observer.unobserve(preview);
-    preview.closest(".feature").classList.replace("waiting", "revealed");
-  }
+if (!reducedMotion.matches) {
+  const pending = new Map();
 
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.intersectionRatio >= .5) reveal(entry.target);
+  function reveal(section) {
+    pending.delete(section);
+    section.classList.replace("waiting", "revealed");
+    if (!pending.size) {
+      window.removeEventListener("scroll", checkVisibility);
+      window.removeEventListener("resize", checkVisibility);
     }
-  }, { threshold: .5 });
-
-  for (const preview of document.querySelectorAll(".preview")) {
-    preview.closest(".feature").classList.add("waiting");
-    preview.addEventListener("focus", () => reveal(preview), { once: true });
-    observer.observe(preview);
   }
+
+  function checkVisibility() {
+    const viewport = document.documentElement.clientHeight;
+    for (const [section, lastCenter] of pending) {
+      const { top, bottom, height } = section.getBoundingClientRect();
+      const visible = Math.min(bottom, viewport) - Math.max(top, 0);
+      const center = (top + bottom - viewport) / 2;
+      // A fast scroll can cross the entire fully visible range between frames.
+      const crossed = lastCenter !== null && lastCenter * center < 0;
+      if (visible >= Math.min(height, viewport) - 1 || (visible > 0 && crossed)) {
+        reveal(section);
+      } else {
+        pending.set(section, center);
+      }
+    }
+  }
+
+  for (const section of document.querySelectorAll(".feature, .download")) {
+    section.classList.add("waiting");
+    pending.set(section, null);
+    section.querySelector(".preview")?.addEventListener("focus", () => reveal(section), { once: true });
+  }
+  window.addEventListener("scroll", checkVisibility, { passive: true });
+  window.addEventListener("resize", checkVisibility);
+  checkVisibility();
 }
 
 // Keep native summary keyboard handling and reverse the animation on a second click.
