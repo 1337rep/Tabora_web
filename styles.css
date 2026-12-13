@@ -213,6 +213,7 @@ h1 {
 }
 
 .intro-actions { margin-top: 32px; gap: clamp(18px, 2vw, 30px); }
+.download-shine { display: none; }
 .platform {
   gap: 10px;
   font-size: 1rem;
@@ -233,11 +234,11 @@ h1 {
   color: #fff;
   background: linear-gradient(175deg, #3775f3, #255fdd);
   border-radius: 15px;
-  box-shadow: inset 0 1px 1px #ffffff47, 0 2px 4px #1f54b51a, 0 8px 18px -5px #3471ef61;
-  transition: transform .3s var(--ease), box-shadow .3s, filter .3s;
+  --button-shadow: inset 0 1px 1px #ffffff47, 0 2px 4px #1f54b51a, 0 8px 18px -5px #3471ef61;
+  box-shadow: var(--button-shadow);
+  transition: filter .25s, box-shadow .22s;
 }
 
-.button .stroke-icon { transition: transform .35s var(--ease); }
 .round-link {
   display: grid;
   place-items: center;
@@ -416,18 +417,17 @@ html:has(.viewer[open]) { overflow: hidden; }
   .nav-link:hover::after { transform: scaleX(1); }
   .github-link:hover { border-color: #b7ccef; background: white; }
   .github-link:hover .stroke-icon, .footer a:hover .stroke-icon { transform: translate(2px,-2px); }
-  .button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 8px #1f54b529, 0 12px 26px -5px #3471ef70;
-    filter: brightness(1.04);
+  .intro-actions .button:hover {
+    box-shadow: var(--button-shadow), inset 0 0 0 1px #b7deffcc,
+                0 0 0 1px #72baffb3, 0 0 6px #539fff99;
   }
-  .button:hover svg { transform: translateY(2px); }
+  .button-large:hover { filter: brightness(1.06); }
   .round-link:hover { color: var(--blue); box-shadow: 0 6px 16px #2746751a; }
   .preview:hover { box-shadow: 0 18px 40px -12px #203c6038, 0 40px 90px -24px #4780d23b; }
   .preview:hover .zoom { opacity: 1; transform: none; }
 }
 
-.button:active { transform: scale(.975); transition-duration: .12s; }
+.button:active { filter: brightness(.94); transition-duration: .12s; }
 
 @media (max-width: 1024px) {
   .header { padding-block: 20px; }
@@ -511,6 +511,10 @@ html:has(.viewer[open]) { overflow: hidden; }
 /* Motion is optional. Before JS loads all content is visible. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .hero-art:not(.is-hit) .app-icon { transform: rotate(0deg); }
+  .hero-art.is-hit .app-icon {
+    transition: transform .6s cubic-bezier(.16, .75, .24, 1);
+  }
   .hero-waves path {
     stroke-dasharray: 1.01;
     animation: draw-wave var(--travel) var(--curve) var(--start) backwards,
@@ -522,13 +526,60 @@ html:has(.viewer[open]) { overflow: hidden; }
   }
   .intro h1 { animation: rise .8s .08s var(--ease) backwards; }
   .intro p { animation: rise .76s .16s var(--ease) backwards; }
-  .intro-actions { animation: rise .72s .24s var(--ease) backwards; }
+  .intro-actions { animation: appear .72s .24s var(--ease) backwards; }
+  .intro-actions .button { position: relative; }
+  .waves-settled .intro-actions .button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: 0 0 0 5px #3775f336, 0 0 16px 4px #599dff70,
+                0 0 38px 9px #3775f347, 0 8px 54px 12px #3775f321;
+    opacity: .24;
+    animation: download-glow 2.45s ease-in-out;
+  }
+  .waves-settled .download-shine {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    overflow: visible;
+    pointer-events: none;
+  }
+  /* The layered dashes share a leading edge and fade out along the trail. */
+  .shine-trace {
+    filter: drop-shadow(0 0 2px #c6e7ff);
+    animation: trace-edge 1.44s .36s linear both;
+  }
+  .shine-sparks use {
+    animation: spark-drift 1.55s var(--lag) cubic-bezier(.2, .58, .36, 1) both;
+  }
+  .shine-sparks use:nth-child(even) { fill-opacity: .64; }
   .feature.waiting > * { opacity: 0; pointer-events: none; }
   .feature.revealed .preview { animation: slide-in 1.22s cubic-bezier(.15,.73,.19,1) backwards; }
   .feature.revealed .feature-copy { animation: fade-in .9s .16s var(--ease) backwards; }
   .viewer[open], .viewer[open]::backdrop, #download-note { animation: appear .24s ease-out; }
 }
 
+@keyframes download-glow {
+  from { opacity: 0; }
+  19% { opacity: 1; }
+  43% { opacity: .88; }
+}
+@keyframes trace-edge {
+  from { stroke-dashoffset: 8; opacity: 0; }
+  12%, 82% { opacity: 1; }
+  to { stroke-dashoffset: -92; opacity: 0; }
+}
+@keyframes spark-drift {
+  from { opacity: 0; transform: translate(0, 0); }
+  28% { opacity: .66; }
+  55% { opacity: .38; }
+  to { opacity: 0; transform: translate(var(--drift)); }
+}
 @keyframes draw-wave {
   from { stroke-dashoffset: 1.01; stroke-opacity: 0; }
   5% { stroke-opacity: 1; }
@@ -558,6 +609,6 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
-  .button:hover, .button:active, .button:hover svg, .brand:hover img,
+  .brand:hover img,
   .github-link:hover .stroke-icon, .footer a:hover .stroke-icon { transform: none; }
 }

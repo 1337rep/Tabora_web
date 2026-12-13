@@ -9,8 +9,8 @@
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="preload" href="./fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./hero-waves.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=6">
+  <script src="./hero-waves.js?v=3" defer></script>
   <script src="./script.js" defer></script>
 </head>
 <body id="top">
@@ -88,6 +88,29 @@
             <a class="button" href="#download">
               <svg class="stroke-icon" width="22" height="22" aria-hidden="true"><use href="#download-icon"/></svg>
               Скачать Tabora
+              <svg class="download-shine" aria-hidden="true" focusable="false">
+                <defs>
+                  <rect id="shine-edge" width="100%" height="100%" rx="16" pathLength="100"/>
+                  <path id="shine-spark" d="M0 -3 Q.5 -.5 3 0 Q.5 .5 0 3 Q-.5 .5 -3 0 Q-.5 -.5 0 -3Z"/>
+                </defs>
+                <g class="shine-trace" fill="none" stroke="#f6fcff" stroke-width="2">
+                  <use href="#shine-edge" stroke-dasharray="0 85 15 0" opacity=".14"/>
+                  <use href="#shine-edge" stroke-dasharray="0 89 11 0" opacity=".21"/>
+                  <use href="#shine-edge" stroke-dasharray="0 92 8 0" opacity=".32"/>
+                  <use href="#shine-edge" stroke-dasharray="0 95 5 0" opacity=".55"/>
+                  <use href="#shine-edge" stroke-dasharray="0 98 2 0"/>
+                </g>
+                <g class="shine-sparks" fill="#4389ff">
+                  <use href="#shine-spark" x="-2%" y="18%" style="--drift: -25px, -18px; --lag: .12s"/>
+                  <use href="#shine-spark" x="13%" y="-5%" style="--drift: -17px, -18px; --lag: .37s"/>
+                  <use href="#shine-spark" x="44%" y="-5%" style="--drift: 8px, -17px; --lag: .04s"/>
+                  <use href="#shine-spark" x="86%" y="-5%" style="--drift: 18px, -18px; --lag: .52s"/>
+                  <use href="#shine-spark" x="102%" y="9%" style="--drift: 15px, -14px; --lag: .26s"/>
+                  <use href="#shine-spark" x="95%" y="105%" style="--drift: 20px, 17px; --lag: .7s"/>
+                  <use href="#shine-spark" x="12%" y="105%" style="--drift: -17px, 20px; --lag: .55s"/>
+                  <use href="#shine-spark" x="-2%" y="78%" style="--drift: -24px, 8px; --lag: .81s"/>
+                </g>
+              </svg>
             </a>
             <span class="platform">
               <svg width="17" height="17" aria-hidden="true"><use href="#windows-icon"/></svg>

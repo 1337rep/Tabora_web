@@ -151,6 +151,11 @@
     });
   }
 
+  // All incoming strokes finish together. Trigger the tilt on that frame.
+  svg.querySelector(".wave-in").addEventListener("animationend", () => {
+    art.classList.add("is-hit");
+  }, { once: true });
+
   layout();
   const resize = new ResizeObserver(layout);
   resize.observe(hero);
@@ -158,13 +163,14 @@
   resize.observe(intro);
   resize.observe(platform);
 
-  // Only the wave deforms on impact. The tile stays fixed.
+  // Let the wave deform briefly after impact, then settle.
   const start = performance.now();
   function animate(now) {
     const time = now - start;
     const age = Math.max(0, time - impactTime);
     if (reducedMotion.matches || age > 950) {
       drawStream(0, 0);
+      if (!reducedMotion.matches) hero.classList.add("waves-settled");
       return;
     }
 
